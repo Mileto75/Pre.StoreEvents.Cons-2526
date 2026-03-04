@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Pre.StoreEvents.Core
+{
+    //Blueprint of a method == Interface for classes
+    public delegate void ShortageHandler(object sender, EventArgs eventArgs);
+    public class ProductInventory
+    {
+        //declare delegate type
+        public event ShortageHandler OnShortageHandler;
+        public string Name { get; }
+        public int ItemsInStock { get; private set; }
+
+        public ProductInventory(string name)
+        {
+            Name = name;
+            ItemsInStock = 100;
+        }
+
+        public int Sell(int amount)
+        {
+            if(ItemsInStock <= amount)
+            {
+                //raise(trigger) the event
+                OnShortageHandler.Invoke(this, EventArgs.Empty);
+            }
+            ItemsInStock -= amount;
+            return ItemsInStock;
+        }
+        public int Buy(int amount)
+        {
+            ItemsInStock += amount;
+            return ItemsInStock;
+        }
+    }
+}
