@@ -28,7 +28,7 @@ namespace Pre.StoreEvents.Core
                 //raise(trigger) the event
                 OnShortageHandler.Invoke(this, EventArgs.Empty);
             }
-            ItemsInStock -= amount;
+            ItemsInStock = Math.Max(0, ItemsInStock - amount);
             return ItemsInStock;
         }
         public int Buy(int amount)

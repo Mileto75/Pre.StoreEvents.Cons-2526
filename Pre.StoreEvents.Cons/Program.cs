@@ -13,7 +13,23 @@ namespace Pre.StoreEvents.Cons
             //couple classes using delegates
             productInventory.OnShortageHandler += administration.HandleShortageSupplier;
             productInventory.OnShortageHandler += administration.HandleShortageTransportation;
-            productInventory.Sell(100);
+            
+            //simulate buy and sells
+            Simulate(productInventory);
+        }
+        static void Simulate(ProductInventory productInventory) 
+        {
+            Random random = new Random();
+            var randomNumber = 0;
+            for (int i = 0; i < 15; i++) 
+            {
+                randomNumber = random.Next(50,100);
+                productInventory.Sell(randomNumber);
+                randomNumber = random.Next(50, 80);
+                productInventory.Buy(randomNumber);
+                Console.WriteLine($"{productInventory.ItemsInStock} remaining");
+            }
         }
     }
+    
 }
