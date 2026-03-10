@@ -8,10 +8,12 @@ namespace Pre.StoreEvents.Core
 {
     //Blueprint of a method == Interface for classes
     public delegate void ShortageHandler(object sender, EventArgs eventArgs);
+    public delegate void ExcessHandler(object sender, EventArgs eventArgs);
     public class ProductInventory
     {
         //declare delegate type
         public event ShortageHandler OnShortageHandler;
+        public event ExcessHandler OnExcessHandler;
         public string Name { get; }
         public int ItemsInStock { get; private set; }
 
@@ -34,6 +36,9 @@ namespace Pre.StoreEvents.Core
         public int Buy(int amount)
         {
             ItemsInStock += amount;
+            //check if product overstock
+            if(ItemsInStock >= 50)
+                OnExcessHandler.Invoke(this, EventArgs.Empty);
             return ItemsInStock;
         }
     }

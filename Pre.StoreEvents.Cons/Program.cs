@@ -13,7 +13,7 @@ namespace Pre.StoreEvents.Cons
             //couple classes using delegates
             productInventory.OnShortageHandler += administration.HandleShortageSupplier;
             productInventory.OnShortageHandler += administration.HandleShortageTransportation;
-            
+            productInventory.OnExcessHandler += administration.HandleExcessProduct;
             //simulate buy and sells
             Simulate(productInventory);
         }
@@ -31,5 +31,4 @@ namespace Pre.StoreEvents.Cons
             }
         }
     }
-    
 }

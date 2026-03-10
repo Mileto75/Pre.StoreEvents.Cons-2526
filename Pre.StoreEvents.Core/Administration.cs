@@ -18,5 +18,9 @@ namespace Pre.StoreEvents.Core
         {
             Console.WriteLine("Calling transport!");
         }
+        public void HandleExcessProduct(object sender, EventArgs eventArgs)
+        {
+            Console.WriteLine("Start up discount promotion");
+        }
     }
 }
